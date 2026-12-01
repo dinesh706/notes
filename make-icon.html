@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon maker</title>
+<style>
+  body { font-family: Roboto, Arial, sans-serif; background: #f4f4f6; margin: 0; padding: 24px; text-align: center; color: #222; }
+  canvas { width: 192px; height: 192px; border-radius: 42px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  a { display: block; margin: 16px auto 0; max-width: 300px; padding: 14px; border-radius: 12px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 16px; }
+  p { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h2>Notes icon</h2>
+<canvas id="preview" width="512" height="512"></canvas>
+<a id="d512" download="icon-512.png">Download icon-512.png</a>
+<a id="d192" download="icon-192.png">Download icon-192.png</a>
+<p>Tap both buttons. The two files go to your Downloads folder.</p>
+<script>
+function roundRect(x, l, t, w, h, r) {
+  x.beginPath(); x.moveTo(l + r, t);
+  x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
+  x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+}
+function draw(size) {
+  var c = document.createElement('canvas'); c.width = c.height = size;
+  var x = c.getContext('2d'), s = size / 512;
+  x.fillStyle = '#FFC83D'; x.fillRect(0, 0, size, size);
+  x.fillStyle = '#FFFFFF'; roundRect(x, 146 * s, 112 * s, 220 * s, 288 * s, 28 * s); x.fill();
+  x.strokeStyle = '#C9CED6'; x.lineWidth = 14 * s; x.lineCap = 'round';
+  [[190, 326], [240, 326], [290, 326], [340, 270]].forEach(function (p) {
+    x.beginPath(); x.moveTo(186 * s, p[0] * s); x.lineTo(p[1] * s, p[0] * s); x.stroke();
+  });
+  return c;
+}
+var big = draw(512), small = draw(192);
+document.getElementById('preview').getContext('2d').drawImage(big, 0, 0);
+document.getElementById('d512').href = big.toDataURL('image/png');
+document.getElementById('d192').href = small.toDataURL('image/png');
+</script>
+</body>
+</html>
